@@ -1,0 +1,56 @@
+# ============================================
+# REIT Intelligence Platform — .gitignore
+# ============================================
+
+# Secrets (NEVER commit real keys)
+.env
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE / editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter / notebook checkpoints
+.ipynb_checkpoints/
+
+# Streamlit cache
+.streamlit/
+
+# XLS data files (large, user-specific Capital IQ exports)
+data/xls/*.xlsx
+data/xls/*.xls
+
+# Lecture PDFs (copyrighted course materials — do not distribute)
+*.pdf
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Testing / coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Logs
+*.log

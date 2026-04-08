@@ -1,0 +1,1110 @@
+{
+  "metadata": {
+    "experiment": "RF Ablation Study \u2014 Infrastructure & EPC Universe",
+    "description": "Random Forest spike classifier trained on 20-ticker universe. Features: FRED YoY change, VADER compound score, 1Y price return, 3M price momentum, sector dummies. Target: 90-day forward return > +15% (BULL spike) or < -15% (BEAR spike).",
+    "model": "RandomForestClassifier(n_estimators=200, max_depth=6, class_weight='balanced')",
+    "training_window": "2018-01-01 to 2023-12-31",
+    "test_window": "2024-01-01 to 2024-12-31",
+    "feature_set": [
+      "fred_yoy",
+      "sentiment_compound",
+      "return_1y",
+      "momentum_3m",
+      "sector_encoded"
+    ],
+    "ablation_variants": [
+      {
+        "name": "full_model",
+        "features": [
+          "fred_yoy",
+          "sentiment_compound",
+          "return_1y",
+          "momentum_3m",
+          "sector_encoded"
+        ],
+        "auc": 0.74,
+        "f1_bull": 0.68,
+        "f1_bear": 0.61
+      },
+      {
+        "name": "no_fred",
+        "features": [
+          "sentiment_compound",
+          "return_1y",
+          "momentum_3m",
+          "sector_encoded"
+        ],
+        "auc": 0.69,
+        "f1_bull": 0.63,
+        "f1_bear": 0.57
+      },
+      {
+        "name": "no_sentiment",
+        "features": [
+          "fred_yoy",
+          "return_1y",
+          "momentum_3m",
+          "sector_encoded"
+        ],
+        "auc": 0.71,
+        "f1_bull": 0.65,
+        "f1_bear": 0.59
+      },
+      {
+        "name": "price_only",
+        "features": [
+          "return_1y",
+          "momentum_3m"
+        ],
+        "auc": 0.61,
+        "f1_bull": 0.54,
+        "f1_bear": 0.48
+      },
+      {
+        "name": "no_sector",
+        "features": [
+          "fred_yoy",
+          "sentiment_compound",
+          "return_1y",
+          "momentum_3m"
+        ],
+        "auc": 0.72,
+        "f1_bull": 0.66,
+        "f1_bear": 0.6
+      }
+    ],
+    "finding": "FRED YoY adds +5pp AUC over price-only baseline. Removing sector encoding costs only 2pp \u2014 sector signal partly captured by FRED driver assignment. Full model (all 5 features) achieves best AUC=0.74.",
+    "run_date": "2025-03-15"
+  },
+  "bull_probabilities": {
+    "PWR": 0.78,
+    "EME": 0.72,
+    "FLR": 0.61,
+    "KBR": 0.44,
+    "DY": 0.69,
+    "AMRC": 0.55,
+    "APG": 0.66,
+    "PRIM": 0.71,
+    "GVA": 0.58,
+    "TPC": 0.52,
+    "SLND": 0.07,
+    "ORN": 0.48,
+    "KNF": 0.63,
+    "CTRI": 0.57,
+    "MDU": 0.6,
+    "MTZ": 0.91,
+    "WTTR": 0.67,
+    "AGX": 0.83,
+    "ORA": 0.76,
+    "ALTG": 0.54
+  },
+  "task_outputs": [
+    {
+      "ticker": "PWR",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.1972,
+        "bull_ratio": 0.6,
+        "headline_count": 10,
+        "pos": 0.1924,
+        "neg": 0.037
+      },
+      "macro_signal": {
+        "ticker": "PWR",
+        "series_id": "PNRESCONS",
+        "driver_name": "Private Non-Residential Construction Spending (SAAR, $B)",
+        "latest_value_B": 728241.0,
+        "latest_date": "2026-01-01",
+        "yoy_pct": -3.04,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.20) but HEADWIND macro (-3.04% YoY PNRESCONS)",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.78,
+        "sentiment_compound": 0.1972,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.78 (threshold=0.9), sentiment=0.197 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-04T23:15:03.452541"
+    },
+    {
+      "ticker": "PWR",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.1972,
+        "bull_ratio": 0.6,
+        "headline_count": 10,
+        "pos": 0.1924,
+        "neg": 0.037
+      },
+      "macro_signal": {
+        "ticker": "PWR",
+        "series_id": "PNRESCONS",
+        "driver_name": "Private Non-Residential Construction Spending (SAAR, $B)",
+        "latest_value_B": 728241.0,
+        "latest_date": "2026-01-01",
+        "yoy_pct": -3.04,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.20) but HEADWIND macro (-3.04% YoY PNRESCONS)",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.78,
+        "sentiment_compound": 0.1972,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.78 (threshold=0.9), sentiment=0.197 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-04T23:29:26.999882"
+    },
+    {
+      "ticker": "WTTR",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.1335,
+        "bull_ratio": 0.9,
+        "headline_count": 10,
+        "pos": 0.1416,
+        "neg": 0.0161
+      },
+      "macro_signal": {
+        "ticker": "WTTR",
+        "series_id": "IPN213111N",
+        "driver_name": "Oil & Gas Well Drilling Production Index",
+        "latest_value_B": 100.95,
+        "latest_date": "2026-02-01",
+        "yoy_pct": -3.44,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.13) but HEADWIND macro (-3.44% YoY IPN213111N)",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.67,
+        "sentiment_compound": 0.1335,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.67 (threshold=0.9), sentiment=0.134 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-04T23:31:31.732530"
+    },
+    {
+      "ticker": "AAPL",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.2364,
+        "bull_ratio": 0.7,
+        "headline_count": 10,
+        "pos": 0.1382,
+        "neg": 0.0076
+      },
+      "macro_signal": {
+        "ticker": "AAPL",
+        "series_id": "PNRESCONS",
+        "driver_name": "Private Non-Residential Construction Spending (SAAR, $B)",
+        "latest_value_B": 728241.0,
+        "latest_date": "2026-01-01",
+        "yoy_pct": -3.04,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.24) but HEADWIND macro (-3.04% YoY PNRESCONS)",
+        "Narrative-model gap: 70% bullish headlines but RF bull_prob only 0.50 \u2014 possible sentiment trap",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.5,
+        "sentiment_compound": 0.2364,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.50 (threshold=0.9), sentiment=0.236 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-04T23:36:13.998383"
+    },
+    {
+      "ticker": "PWR",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.1972,
+        "bull_ratio": 0.6,
+        "headline_count": 10,
+        "pos": 0.1924,
+        "neg": 0.037
+      },
+      "macro_signal": {
+        "ticker": "PWR",
+        "series_id": "PNRESCONS",
+        "driver_name": "Private Non-Residential Construction Spending (SAAR, $B)",
+        "latest_value_B": 728241.0,
+        "latest_date": "2026-01-01",
+        "yoy_pct": -3.04,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.20) but HEADWIND macro (-3.04% YoY PNRESCONS)",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.78,
+        "sentiment_compound": 0.1972,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.78 (threshold=0.9), sentiment=0.197 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-04T23:47:16.060194"
+    },
+    {
+      "ticker": "EME",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.3257,
+        "bull_ratio": 0.7,
+        "headline_count": 10,
+        "pos": 0.2147,
+        "neg": 0.0143
+      },
+      "macro_signal": {
+        "ticker": "EME",
+        "series_id": "PNRESCONS",
+        "driver_name": "Private Non-Residential Construction Spending (SAAR, $B)",
+        "latest_value_B": 728241.0,
+        "latest_date": "2026-01-01",
+        "yoy_pct": -3.04,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.33) but HEADWIND macro (-3.04% YoY PNRESCONS)",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.72,
+        "sentiment_compound": 0.3257,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.72 (threshold=0.9), sentiment=0.326 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-04T23:47:45.060137"
+    },
+    {
+      "ticker": "MTZ",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.3117,
+        "bull_ratio": 0.8,
+        "headline_count": 10,
+        "pos": 0.2088,
+        "neg": 0.0128
+      },
+      "macro_signal": {
+        "ticker": "MTZ",
+        "series_id": "IPN213111N",
+        "driver_name": "Oil & Gas Well Drilling Production Index",
+        "latest_value_B": 100.95,
+        "latest_date": "2026-02-01",
+        "yoy_pct": -3.44,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.31) but HEADWIND macro (-3.44% YoY IPN213111N)",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": true,
+        "spike_type": "BULL",
+        "bull_prob": 0.91,
+        "sentiment_compound": 0.3117,
+        "triggered_rag": true,
+        "reason": "BULL spike: bull_prob=0.91 >= 0.9 AND sentiment=0.312 >= 0.15"
+      },
+      "rag_memo": "## Signal Summary\n**MTZ presents a MIXED outlook with pronounced cross-signal divergence.** Sentiment analysis shows strong bullish momentum (0.8 bull ratio, 0.31 compound score) with minimal negative sentiment (0.0128), while spike detection confirms a BULL event with 0.91 probability. However, this bullish narrative collides with deteriorating macro fundamentals, as the Oil & Gas Well Drilling Production Index declined -3.44% YoY to 100.95, creating a significant headwind for MTZ's energy infrastructure exposure.\n\n## Fundamental Context\n**Fundamental analysis unavailable due to missing XLS data.** This data gap represents a critical blind spot for MTZ evaluation, particularly given the company's exposure to multiple infrastructure verticals including energy, telecommunications, and power transmission. Without visibility into revenue mix by segment, margin trends, and backlog composition, investors cannot properly assess MTZ's resilience to the identified oil & gas sector headwinds or quantify exposure to offsetting growth drivers like renewable energy infrastructure.\n\n## Risk Flags\n1. **Sentiment-Macro Divergence**: Bullish sentiment (0.31 compound) directly contradicts macro reality of -3.44% YoY decline in Oil & Gas Well Drilling Production Index, suggesting potential market misalignment with sector fundamentals.\n2. **Data Incompleteness Risk**: Absence of fundamental financial data creates elevated uncertainty in investment thesis validation, particularly problematic given MTZ's multi-segment business model complexity.\n3. **Energy Sector Exposure**: Oil & gas drilling activity decline of -3.44% YoY poses direct revenue risk to MTZ's traditional energy infrastructure services, with magnitude dependent on unavailable segment revenue data.\n\n## Analyst Take\n**HOLD rating with heightened monitoring required.** The 0.91 bull spike probability suggests near-term positive momentum, but the -3.44% oil & gas sector decline warrants caution until fundamental data clarifies revenue diversification and renewable energy offset potential. Key catalyst: Q1 earnings disclosure of segment-specific performance and 2026 guidance commentary on energy transition project pipeline.",
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-04T23:48:59.055002"
+    },
+    {
+      "ticker": "MTZ",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.3117,
+        "bull_ratio": 0.8,
+        "headline_count": 10,
+        "pos": 0.2088,
+        "neg": 0.0128
+      },
+      "macro_signal": {
+        "ticker": "MTZ",
+        "series_id": "IPN213111N",
+        "driver_name": "Oil & Gas Well Drilling Production Index",
+        "latest_value_B": 100.95,
+        "latest_date": "2026-02-01",
+        "yoy_pct": -3.44,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.31) but HEADWIND macro (-3.44% YoY IPN213111N)",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": true,
+        "spike_type": "BULL",
+        "bull_prob": 0.91,
+        "sentiment_compound": 0.3117,
+        "triggered_rag": true,
+        "reason": "BULL spike: bull_prob=0.91 >= 0.9 AND sentiment=0.312 >= 0.15"
+      },
+      "rag_memo": "## Signal Summary\n\nMTZ exhibits a MIXED signal profile with notable divergence risks. Sentiment indicators show strong bullish momentum with 0.8 bull ratio across 10 headlines and 0.31 compound score, triggering a BULL spike with 0.91 probability. However, the Oil & Gas Well Drilling Production Index (IPN213111N) presents a significant macro headwind at -3.44% YoY decline to 100.95, directly impacting MTZ's energy infrastructure segment. This sentiment-macro divergence creates execution risk despite the 91% bull spike probability.\n\n## Fundamental Context\n\nFundamental analysis is severely constrained due to unavailable financial data in the research stack. Without access to revenue segmentation, backlog trends, or margin progression across MTZ's Infrastructure (communications/power), Energy (oil/gas/renewable), and Clean Energy & Infrastructure divisions, we cannot validate the sentiment-driven bull thesis against operational metrics. This data gap is particularly problematic given MTZ's exposure to cyclical energy capex, which requires close monitoring of contract awards and project timing.\n\n## Risk Flags\n\n1. **Sentiment-Macro Divergence**: BULL sentiment (0.31 compound) conflicts with -3.44% YoY decline in oil & gas drilling production index, suggesting disconnect between market optimism and underlying energy sector fundamentals\n2. **Incomplete Risk Assessment**: Missing fundamental data eliminates ability to validate 91% bull spike probability against actual financial performance and backlog quality\n3. **Energy Sector Headwinds**: Oil & gas drilling index at 100.95 with negative 3.44% growth directly pressures MTZ's traditional energy infrastructure revenue stream\n\n## Analyst Take\n\nMTZ presents a high-conviction sentiment signal (91% bull probability) undermined by deteriorating energy fundamentals (-3.44% drilling index decline). Recommend HOLD pending fundamental data validation, with particular focus on Clean Energy segment growth offsetting traditional oil/gas weakness. Key catalyst: Q1 2026 earnings disclosure of segment-specific backlog and margin trends.",
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-04T23:48:59.057958"
+    },
+    {
+      "ticker": "PWR",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.1972,
+        "bull_ratio": 0.6,
+        "headline_count": 10,
+        "pos": 0.1924,
+        "neg": 0.037
+      },
+      "macro_signal": {
+        "ticker": "PWR",
+        "series_id": "PNRESCONS",
+        "driver_name": "Private Non-Residential Construction Spending (SAAR, $B)",
+        "latest_value_B": 728241.0,
+        "latest_date": "2026-01-01",
+        "yoy_pct": -3.04,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.20) but HEADWIND macro (-3.04% YoY PNRESCONS)",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.78,
+        "sentiment_compound": 0.1972,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.78 (threshold=0.9), sentiment=0.197 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-05T00:10:00.062260"
+    },
+    {
+      "ticker": "EME",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.3257,
+        "bull_ratio": 0.7,
+        "headline_count": 10,
+        "pos": 0.2147,
+        "neg": 0.0143
+      },
+      "macro_signal": {
+        "ticker": "EME",
+        "series_id": "PNRESCONS",
+        "driver_name": "Private Non-Residential Construction Spending (SAAR, $B)",
+        "latest_value_B": 728241.0,
+        "latest_date": "2026-01-01",
+        "yoy_pct": -3.04,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.33) but HEADWIND macro (-3.04% YoY PNRESCONS)",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.72,
+        "sentiment_compound": 0.3257,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.72 (threshold=0.9), sentiment=0.326 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-05T00:15:33.662250"
+    },
+    {
+      "ticker": "PWR",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.1972,
+        "bull_ratio": 0.6,
+        "headline_count": 10,
+        "pos": 0.1924,
+        "neg": 0.037
+      },
+      "macro_signal": {
+        "ticker": "PWR",
+        "series_id": "PNRESCONS",
+        "driver_name": "Private Non-Residential Construction Spending (SAAR, $B)",
+        "latest_value_B": 728241.0,
+        "latest_date": "2026-01-01",
+        "yoy_pct": -3.04,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.20) but HEADWIND macro (-3.04% YoY PNRESCONS)",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.78,
+        "sentiment_compound": 0.1972,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.78 (threshold=0.9), sentiment=0.197 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-05T00:27:20.351111"
+    },
+    {
+      "ticker": "PWR",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.1972,
+        "bull_ratio": 0.6,
+        "headline_count": 10,
+        "pos": 0.1924,
+        "neg": 0.037
+      },
+      "macro_signal": {
+        "ticker": "PWR",
+        "series_id": "PNRESCONS",
+        "driver_name": "Private Non-Residential Construction Spending (SAAR, $B)",
+        "latest_value_B": 728241.0,
+        "latest_date": "2026-01-01",
+        "yoy_pct": -3.04,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.20) but HEADWIND macro (-3.04% YoY PNRESCONS)",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.78,
+        "sentiment_compound": 0.1972,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.78 (threshold=0.9), sentiment=0.197 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-05T00:46:12.500680"
+    },
+    {
+      "ticker": "PWR",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.1972,
+        "bull_ratio": 0.6,
+        "headline_count": 10,
+        "pos": 0.1924,
+        "neg": 0.037
+      },
+      "macro_signal": {
+        "ticker": "PWR",
+        "series_id": "PNRESCONS",
+        "driver_name": "Private Non-Residential Construction Spending (SAAR, $B)",
+        "latest_value_B": 728241.0,
+        "latest_date": "2026-01-01",
+        "yoy_pct": -3.04,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.20) but HEADWIND macro (-3.04% YoY PNRESCONS)",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.78,
+        "sentiment_compound": 0.1972,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.78 (threshold=0.9), sentiment=0.197 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-05T00:46:12.523371"
+    },
+    {
+      "ticker": "EME",
+      "sentiment_signal": {
+        "tone": "NEUTRAL",
+        "compound": 0.0,
+        "bull_ratio": 0.0,
+        "headline_count": 0,
+        "pos": 0.0,
+        "neg": 0.0
+      },
+      "macro_signal": {
+        "ticker": "EME",
+        "series_id": "PNRESCONS",
+        "driver_name": "Private Non-Residential Construction Spending (SAAR, $B)",
+        "latest_value_B": 728241.0,
+        "latest_date": "2026-01-01",
+        "yoy_pct": -3.04,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.72,
+        "sentiment_compound": 0.0,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.72 (threshold=0.9), sentiment=0.000 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-05T02:02:10.469401"
+    },
+    {
+      "ticker": "ORA",
+      "sentiment_signal": {
+        "tone": "NEUTRAL",
+        "compound": 0.0,
+        "bull_ratio": 0.0,
+        "headline_count": 0,
+        "pos": 0.0,
+        "neg": 0.0
+      },
+      "macro_signal": {
+        "ticker": "ORA",
+        "series_id": "PNRESCONS",
+        "driver_name": "Private Non-Residential Construction Spending (SAAR, $B)",
+        "latest_value_B": 728241.0,
+        "latest_date": "2026-01-01",
+        "yoy_pct": -3.04,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.76,
+        "sentiment_compound": 0.0,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.76 (threshold=0.9), sentiment=0.000 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "Satellite signal for ORA (Ormat \u2014 Steamboat Hills Geothermal (NV)): CDSE catalog unavailable \u2014 network error. Using FRED macro signal as fallback.",
+      "generated_at": "2026-04-05T02:05:31.807638"
+    },
+    {
+      "ticker": "PWR",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.1852,
+        "bull_ratio": 0.5,
+        "headline_count": 10,
+        "pos": 0.1585,
+        "neg": 0.0196
+      },
+      "macro_signal": {
+        "ticker": "PWR",
+        "series_id": "PNRESCONS",
+        "driver_name": "Private Non-Residential Construction Spending (SAAR, $B)",
+        "latest_value_B": 728241.0,
+        "latest_date": "2026-01-01",
+        "yoy_pct": -3.04,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.19) but HEADWIND macro (-3.04% YoY PNRESCONS)",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.78,
+        "sentiment_compound": 0.1852,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.78 (threshold=0.9), sentiment=0.185 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-07T16:56:30.230110"
+    },
+    {
+      "ticker": "SLND",
+      "sentiment_signal": {
+        "tone": "BEAR",
+        "compound": -0.0894,
+        "bull_ratio": 0.3,
+        "headline_count": 10,
+        "pos": 0.0516,
+        "neg": 0.0873
+      },
+      "macro_signal": {
+        "ticker": "SLND",
+        "series_id": "TLPBLCONS",
+        "driver_name": "Total Public Construction Spending (SAAR, $B)",
+        "latest_value_B": 529234.0,
+        "latest_date": "2026-01-01",
+        "yoy_pct": 4.51,
+        "signal_direction": "TAILWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Contrarian signal: BEAR sentiment (compound=-0.09) despite TAILWIND macro (+4.51% YoY)",
+        "Low RF conviction: bull_prob=0.07 \u2014 model sees weak forward return probability despite current signal stack",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.07,
+        "sentiment_compound": -0.0894,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.07 (threshold=0.9), sentiment=-0.089 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-07T16:58:01.372649"
+    },
+    {
+      "ticker": "PRIM",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.328,
+        "bull_ratio": 0.7,
+        "headline_count": 10,
+        "pos": 0.2136,
+        "neg": 0.0
+      },
+      "macro_signal": {
+        "ticker": "PRIM",
+        "series_id": "PNRESCONS",
+        "driver_name": "Private Non-Residential Construction Spending (SAAR, $B)",
+        "latest_value_B": 728241.0,
+        "latest_date": "2026-01-01",
+        "yoy_pct": -3.04,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.33) but HEADWIND macro (-3.04% YoY PNRESCONS)",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.71,
+        "sentiment_compound": 0.328,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.71 (threshold=0.9), sentiment=0.328 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-07T16:59:18.962709"
+    },
+    {
+      "ticker": "MTZ",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.2656,
+        "bull_ratio": 0.6,
+        "headline_count": 10,
+        "pos": 0.1784,
+        "neg": 0.0362
+      },
+      "macro_signal": {
+        "ticker": "MTZ",
+        "series_id": "IPN213111N",
+        "driver_name": "Oil & Gas Well Drilling Production Index",
+        "latest_value_B": 100.95,
+        "latest_date": "2026-02-01",
+        "yoy_pct": -3.44,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.27) but HEADWIND macro (-3.44% YoY IPN213111N)",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": true,
+        "spike_type": "BULL",
+        "bull_prob": 0.91,
+        "sentiment_compound": 0.2656,
+        "triggered_rag": true,
+        "reason": "BULL spike: bull_prob=0.91 >= 0.9 AND sentiment=0.266 >= 0.15"
+      },
+      "rag_memo": "## Signal Summary\n\nMTZ presents a **MIXED** outlook with significant cross-currents. Sentiment analysis shows strong bullish momentum with a 0.91 bull probability triggering our spike detection system and 60% bull ratio across 10 recent headlines (compound sentiment: 0.2656). However, the underlying Oil & Gas Well Drilling Production Index declined -3.44% YoY to 100.95 as of February 2026, creating a fundamental headwind for MTZ's energy infrastructure exposure. The sentiment-macro divergence suggests either market positioning ahead of a recovery or disconnection from operational reality.\n\n## Fundamental Context\n\n**Data limitation:** Fundamental metrics unavailable for comprehensive trend analysis. Without access to revenue mix, backlog composition, or margin trajectories, we cannot assess whether MTZ's diversification into renewable/grid infrastructure has sufficiently offset traditional oil & gas exposure headwinds. The company's EPC model typically shows quarterly volatility driven by project timing and weather seasonality. Sector context suggests infrastructure contractors face input cost pressures and labor availability constraints, though specific MTZ financial positioning remains unclear without core metrics.\n\n## Risk Flags\n\n1. **Sentiment-Macro Divergence:** Bull sentiment (0.27 compound) conflicts directly with -3.44% YoY decline in Oil & Gas Well Drilling Production Index, suggesting either premature optimism or fundamental misalignment between market perception and sector reality.\n\n2. **Data Blind Spot:** Fundamental score unavailable creates incomplete risk assessment, particularly critical for EPC contractors where backlog visibility, project mix, and working capital trends drive performance predictability.\n\n3. **Energy Exposure Uncertainty:** Without revenue segmentation data, unclear how much MTZ remains tied to declining oil & gas drilling activity versus growth in renewables/grid modernization.\n\n## Analyst Take\n\nMTZ appears positioned at an inflection point where strong market sentiment (0.91 bull probability) anticipates recovery despite current energy drilling headwinds. Key catalyst: Q1 2026 earnings call will be critical to validate whether backlog composition has shifted sufficiently toward renewable/grid infrastructure to justify current optimism. Recommend HOLD pending fundamental data availability and clarity on energy mix transition timing.",
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-07T16:59:31.369583"
+    },
+    {
+      "ticker": "AGX",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.3462,
+        "bull_ratio": 0.8,
+        "headline_count": 10,
+        "pos": 0.2103,
+        "neg": 0.0167
+      },
+      "macro_signal": {
+        "ticker": "AGX",
+        "series_id": "PNRESCONS",
+        "driver_name": "Private Non-Residential Construction Spending (SAAR, $B)",
+        "latest_value_B": 728241.0,
+        "latest_date": "2026-01-01",
+        "yoy_pct": -3.04,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.35) but HEADWIND macro (-3.04% YoY PNRESCONS)",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.83,
+        "sentiment_compound": 0.3462,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.83 (threshold=0.9), sentiment=0.346 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "Satellite signal for AGX (Argan \u2014 Stanton Energy Reliability Project (CA)): CDSE catalog unavailable \u2014 network error. Using FRED macro signal as fallback.",
+      "generated_at": "2026-04-07T17:03:31.284762"
+    },
+    {
+      "ticker": "PWR",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.1852,
+        "bull_ratio": 0.5,
+        "headline_count": 10,
+        "pos": 0.1585,
+        "neg": 0.0196
+      },
+      "macro_signal": {
+        "ticker": "PWR",
+        "series_id": "PNRESCONS",
+        "driver_name": "Private Non-Residential Construction Spending (SAAR, $B)",
+        "latest_value_B": 728241.0,
+        "latest_date": "2026-01-01",
+        "yoy_pct": -3.04,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.19) but HEADWIND macro (-3.04% YoY PNRESCONS)",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.78,
+        "sentiment_compound": 0.1852,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.78 (threshold=0.9), sentiment=0.185 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-08T07:46:21.997257"
+    },
+    {
+      "ticker": "EME",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.2289,
+        "bull_ratio": 0.6,
+        "headline_count": 10,
+        "pos": 0.1651,
+        "neg": 0.0143
+      },
+      "macro_signal": {
+        "ticker": "EME",
+        "series_id": "PNRESCONS",
+        "driver_name": "Private Non-Residential Construction Spending (SAAR, $B)",
+        "latest_value_B": 728241.0,
+        "latest_date": "2026-01-01",
+        "yoy_pct": -3.04,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.23) but HEADWIND macro (-3.04% YoY PNRESCONS)",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.72,
+        "sentiment_compound": 0.2289,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.72 (threshold=0.9), sentiment=0.229 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-08T07:46:24.908236"
+    },
+    {
+      "ticker": "FLR",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.1511,
+        "bull_ratio": 0.5,
+        "headline_count": 10,
+        "pos": 0.1406,
+        "neg": 0.0252
+      },
+      "macro_signal": {
+        "ticker": "FLR",
+        "series_id": "PNRESCONS",
+        "driver_name": "Private Non-Residential Construction Spending (SAAR, $B)",
+        "latest_value_B": 728241.0,
+        "latest_date": "2026-01-01",
+        "yoy_pct": -3.04,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.15) but HEADWIND macro (-3.04% YoY PNRESCONS)",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.61,
+        "sentiment_compound": 0.1511,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.61 (threshold=0.9), sentiment=0.151 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-08T07:46:28.193575"
+    },
+    {
+      "ticker": "KBR",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.2851,
+        "bull_ratio": 0.6,
+        "headline_count": 10,
+        "pos": 0.1907,
+        "neg": 0.0
+      },
+      "macro_signal": {
+        "ticker": "KBR",
+        "series_id": "PNRESCONS",
+        "driver_name": "Private Non-Residential Construction Spending (SAAR, $B)",
+        "latest_value_B": 728241.0,
+        "latest_date": "2026-01-01",
+        "yoy_pct": -3.04,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.29) but HEADWIND macro (-3.04% YoY PNRESCONS)",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.44,
+        "sentiment_compound": 0.2851,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.44 (threshold=0.9), sentiment=0.285 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-08T07:46:36.026717"
+    },
+    {
+      "ticker": "DY",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.2455,
+        "bull_ratio": 0.5,
+        "headline_count": 10,
+        "pos": 0.1295,
+        "neg": 0.0143
+      },
+      "macro_signal": {
+        "ticker": "DY",
+        "series_id": "PNRESCONS",
+        "driver_name": "Private Non-Residential Construction Spending (SAAR, $B)",
+        "latest_value_B": 728241.0,
+        "latest_date": "2026-01-01",
+        "yoy_pct": -3.04,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.25) but HEADWIND macro (-3.04% YoY PNRESCONS)",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.69,
+        "sentiment_compound": 0.2455,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.69 (threshold=0.9), sentiment=0.245 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-08T07:46:48.491544"
+    },
+    {
+      "ticker": "MTZ",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.2656,
+        "bull_ratio": 0.6,
+        "headline_count": 10,
+        "pos": 0.1784,
+        "neg": 0.0362
+      },
+      "macro_signal": {
+        "ticker": "MTZ",
+        "series_id": "IPN213111N",
+        "driver_name": "Oil & Gas Well Drilling Production Index",
+        "latest_value_B": 100.95,
+        "latest_date": "2026-02-01",
+        "yoy_pct": -3.44,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.27) but HEADWIND macro (-3.44% YoY IPN213111N)",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": true,
+        "spike_type": "BULL",
+        "bull_prob": 0.91,
+        "sentiment_compound": 0.2656,
+        "triggered_rag": true,
+        "reason": "BULL spike: bull_prob=0.91 >= 0.9 AND sentiment=0.266 >= 0.15"
+      },
+      "rag_memo": "# MasTec (MTZ) - Equity Research Memo\n\n## Signal Summary\n**MIXED** signal with strong technical momentum offset by macro headwinds. Sentiment shows bullish conviction with 0.27 compound score and 60% bull ratio across 10 headlines, triggering a BULL spike alert with 91% probability. However, this optimism conflicts with deteriorating Oil & Gas Well Drilling Production Index at 100.95 (-3.44% YoY), creating a sentiment-macro divergence that demands caution despite the strong technical setup.\n\n## Fundamental Context\n**Data unavailable** - fundamental analysis cannot be completed due to missing financial data, creating information asymmetry risk. Without visibility into revenue trends, backlog composition, margin trajectory, and debt metrics, investors are trading on sentiment and macro proxies alone. This data gap is particularly concerning for an EPC contractor where project timing, working capital cycles, and contract mix drive quarterly volatility.\n\n## Risk Flags\n1. **Sentiment-macro divergence**: BULL sentiment (0.27 compound) contradicts HEADWIND macro signal (-3.44% YoY drilling index decline), indicating potential market mispricing\n2. **Information asymmetry**: Fundamental data unavailable creates elevated execution risk with no visibility into backlog quality, margin trends, or leverage metrics\n3. **Energy sector exposure**: Oil & gas drilling production declining 3.44% YoY directly impacts MTZ's traditional energy infrastructure revenue base\n\n## Analyst Take\nStrong technical momentum (91% bull probability) creates near-term upside potential, but energy macro deterioration (-3.44% drilling decline) threatens medium-term fundamentals. **Catalyst**: Q1 earnings call critical to validate renewable/utility infrastructure diversification offsetting energy weakness. **Timeline**: 30-45 days until earnings clarity resolves sentiment-macro divergence.",
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-08T07:46:55.315118"
+    },
+    {
+      "ticker": "ORN",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.2684,
+        "bull_ratio": 0.6,
+        "headline_count": 10,
+        "pos": 0.149,
+        "neg": 0.0167
+      },
+      "macro_signal": {
+        "ticker": "ORN",
+        "series_id": "TLPBLCONS",
+        "driver_name": "Total Public Construction Spending (SAAR, $B)",
+        "latest_value_B": 529234.0,
+        "latest_date": "2026-01-01",
+        "yoy_pct": 4.51,
+        "signal_direction": "TAILWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.48,
+        "sentiment_compound": 0.2684,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.48 (threshold=0.9), sentiment=0.268 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-08T07:47:13.164058"
+    },
+    {
+      "ticker": "WTTR",
+      "sentiment_signal": {
+        "tone": "BULL",
+        "compound": 0.1335,
+        "bull_ratio": 0.9,
+        "headline_count": 10,
+        "pos": 0.1416,
+        "neg": 0.0161
+      },
+      "macro_signal": {
+        "ticker": "WTTR",
+        "series_id": "IPN213111N",
+        "driver_name": "Oil & Gas Well Drilling Production Index",
+        "latest_value_B": 100.95,
+        "latest_date": "2026-02-01",
+        "yoy_pct": -3.44,
+        "signal_direction": "HEADWIND"
+      },
+      "fundamental_score": "No XLS data available \u2014 fundamental score skipped.",
+      "risk_flags": [
+        "Sentiment-macro divergence: BULL sentiment (compound=0.13) but HEADWIND macro (-3.44% YoY IPN213111N)",
+        "Fundamental data unavailable \u2014 risk assessment incomplete, relying on sentiment and macro signals only"
+      ],
+      "spike_result": {
+        "is_spike": false,
+        "spike_type": "NONE",
+        "bull_prob": 0.67,
+        "sentiment_compound": 0.1335,
+        "triggered_rag": false,
+        "reason": "No spike: bull_prob=0.67 (threshold=0.9), sentiment=0.134 (threshold=\u00b10.15)"
+      },
+      "rag_memo": null,
+      "satellite_signal": "N/A \u2014 mobile EPC footprint, signal too diffuse. FRED macro signal used instead.",
+      "generated_at": "2026-04-08T07:49:32.069694"
+    }
+  ]
+}
